@@ -1,0 +1,126 @@
+/* Under-development page. Loaded after styles.css, so it reuses the same
+   colors, glass card, orbs and fonts (the CSS variables come from styles.css). */
+
+.dev-page main {
+  padding-top: 4rem; /* the other pages leave room for the menu; this one has none */
+}
+
+.dev-card {
+  width: min(100%, 720px);
+}
+
+.dev-card h1 {
+  font-size: clamp(2.6rem, 10vw, 3.6rem);
+}
+
+.dev-card .login-lead strong {
+  color: var(--text-primary);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* Glass tiles: same recipe as the other cards on the site (rounded corners,
+   soft fill, thin light border and rim), so they match the green theme. */
+.count-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 2rem 0.25rem 1.6rem;
+  border: 1px solid var(--border-glass);
+  border-radius: 26px;
+  background: var(--card-fill);
+  box-shadow: var(--rim);
+  overflow: hidden;
+  transition:
+    background-color var(--t-normal) var(--ease),
+    border-color var(--t-normal) var(--ease);
+}
+
+/* soft light along the top edge */
+.count-unit::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.count-unit:hover {
+  background: var(--card-fill-hover);
+  border-color: var(--border-strong);
+}
+
+.count-num {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.count-num.tick {
+  animation: count-tick 380ms var(--ease-spring-strong);
+}
+
+@keyframes count-tick {
+  from {
+    transform: translateY(-6px) scale(0.92);
+    opacity: 0.55;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.count-label {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.dev-local {
+  margin-top: -0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+.dev-card .login-legal {
+  text-align: start;
+}
+
+@media (max-width: 420px) {
+  .dev-card {
+    padding: 2.25rem 1.5rem 2rem;
+  }
+  .countdown {
+    gap: 0.5rem;
+  }
+  .count-unit {
+    border-radius: 20px;
+    padding: 1.4rem 0.15rem 1.15rem;
+  }
+  .count-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-num.tick {
+    animation: none;
+  }
+}

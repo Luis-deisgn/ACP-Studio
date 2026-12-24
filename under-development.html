@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-access="member" data-page="under-development">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b18" />
+    <script src="boot.js?v=4"></script>
+    <link rel="icon" type="image/png" href="Assests/logo.png" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="under-development.css?v=4" />
+    <title data-i18n="site_updating_acp_studio">Updating · ACP-Studio</title>
+  </head>
+  <body class="login-page dev-page">
+    <!-- The language button is added here by i18n.js and shows when you hover the island -->
+    <nav class="dynamic-island is-locked" id="dynamicIsland" aria-label="Main menu" tabindex="0" data-i18n-attr="aria-label=main_menu">
+      <div class="island-status">
+        <span class="island-section"><span id="islandSection" data-i18n="site_updating">Updating</span></span>
+      </div>
+    </nav>
+
+    <!-- Decorative glass orbs (the card blurs them) -->
+    <div class="login-orbs" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main>
+      <section class="login-card dev-card">
+        <div class="intro-tag">ACP-Studio</div>
+        <h1 data-i18n="site_updating">Updating</h1>
+        <p class="login-lead" data-i18n-html="the_site_is_still_being">
+          Something Special is going on , be tuned. It will be available on
+          <time datetime="2027-01-01T00:00:00+04:00"><strong>1 January 2027 at 12:00 AM</strong></time>
+          UAE time (GMT+4).
+        </p>
+
+        <div class="countdown" role="timer" aria-label="Time left until the site opens" data-i18n-attr="aria-label=time_left_until_the_site">
+          <div class="count-unit">
+            <span class="count-num" id="cdDays">--</span>
+            <span class="count-label" data-i18n="days">days</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-num" id="cdHours">--</span>
+            <span class="count-label" data-i18n="hours">hours</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-num" id="cdMinutes">--</span>
+            <span class="count-label" data-i18n="minutes">minutes</span>
+          </div>
+          <div class="count-unit">
+            <span class="count-num" id="cdSeconds">--</span>
+            <span class="count-label" data-i18n="seconds">seconds</span>
+          </div>
+        </div>
+
+        <p class="dev-local" id="devLocal" hidden></p>
+
+        <p class="login-legal">
+          <a href="privacy.html" data-i18n="privacy_policy_2">Privacy Policy</a> ·
+          <a href="terms.html" data-i18n="terms_conditions">Terms &amp; Conditions</a> ·
+          <a href="cookies.html" data-i18n="cookies">Cookies</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="i18n.js?v=4"></script>
+    <script src="under-development.js?v=4"></script>
+  </body>
+</html>
